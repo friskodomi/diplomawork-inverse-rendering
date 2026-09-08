@@ -9,6 +9,7 @@ jobs:
 
     steps:
       - name: Test Windows runner
+        shell: powershell
         run: |
           Write-Host "================================"
           Write-Host "   THESIS RUNNER TEST"
