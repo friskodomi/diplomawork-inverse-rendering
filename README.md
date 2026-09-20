@@ -1,1 +1,0 @@
-# diplomawork-inverse-rendering
