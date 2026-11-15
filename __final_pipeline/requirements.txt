@@ -1,0 +1,25 @@
+# Install PyTorch first (CUDA 12.8 build):
+#   pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cu128
+# then:  pip install -r requirements.txt
+numpy==1.26.4
+scipy
+matplotlib
+pillow
+open3d==0.20.0
+ipykernel
+iopath
+timm
+huggingface_hub
+triton-windows==3.6.0.post26
+einops
+safetensors
+opencv-contrib-python
+pycocotools
+hydra-core
+omegaconf
+pandas==3.0.6
+tifffile==2026.3.3
+scikit-image==0.26.0
+scikit-learn==1.9.1
+sam3 @ git+https://github.com/facebookresearch/sam3.git@2345a4ad109ac29c569da749c91d84f10dc08c40
+vggt @ git+https://github.com/facebookresearch/vggt.git
