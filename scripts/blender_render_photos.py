@@ -26,7 +26,7 @@ from mathutils import Matrix, Vector
 # One path or a list. An entry can also be a dict with per-object overrides:
 #   {"path": "C:/models/chair.glb", "yaw": 90}
 OBJECTS = []  # Pass model paths after -- or populate this list.
-OUTPUT_DIR = os.path.join("..", "data", "local", "_INPUT_RENDERS")  # relative to this script
+OUTPUT_DIR = os.path.join("..", ".data", "local", "_INPUT_RENDERS")  # relative to this script
 
 OBJECT_YAW = 0             # degrees about Z, applied after import; turns the object's front
 
