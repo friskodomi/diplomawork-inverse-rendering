@@ -11,12 +11,13 @@ __pycache__/
 *.log
 *.err
 
-# Model weights, source assets, and generated runs are managed separately.
+# Other model weights, source assets, and generated runs are managed separately.
 *.pt
+!/models/albedo/best.pt
 *.pth
 *.ckpt
 *.safetensors
 *.npz
-/data/local/
+/.data/
 /experiments/integrated_pipeline/local_results/
 /experiments/integrated_pipeline/local_evidence/
