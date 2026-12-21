@@ -23,5 +23,15 @@ __pycache__/
 !/final_pipeline/results/notebooks/
 /final_pipeline/results/notebooks/*
 !/final_pipeline/results/notebooks/*.ipynb
+!/final_pipeline/results/geometry/
+/final_pipeline/results/geometry/*
+!/final_pipeline/results/geometry/*/
+/final_pipeline/results/geometry/*/*
+!/final_pipeline/results/geometry/*/object_blender_mesh.glb
+!/final_pipeline/results/geometry/*/object_blender_points.ply
+!/final_pipeline/results/geometry/chicken_plush/completion/
+/final_pipeline/results/geometry/chicken_plush/completion/*
+!/final_pipeline/results/geometry/chicken_plush/completion/observed_cloud.ply
+!/final_pipeline/results/geometry/chicken_plush/completion/pointr_completed_cloud.ply
 /experiments/integrated_pipeline/local_results/
 /experiments/integrated_pipeline/local_evidence/
