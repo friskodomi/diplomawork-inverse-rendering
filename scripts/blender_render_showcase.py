@@ -22,31 +22,31 @@ from mathutils import Matrix, Vector
 # --------------------------------------------------------------------------------------
 # Settings
 # --------------------------------------------------------------------------------------
-OBJECT_PATH = ""  # Set in SHOWCASE_SETTINGS or pass a mesh path after --.
-OUTPUT_DIR = ""            # empty = a "showcase" folder next to the object file
-KEEP_SOURCE_MATERIALS = False  # Preserve imported mesh materials for source comparisons.
+OBJECT_PATH = ""
+OUTPUT_DIR = ""
+KEEP_SOURCE_MATERIALS = False
 
 # The object is moved so its bounding-box centre sits on the world origin, with Z up.
 # "center": box centre at the origin.  "base": box bottom-centre at the origin.
 ORIGIN_MODE = "center"
-OBJECT_HEIGHT = 1.0        # Blender units; 0 keeps the imported size
-OBJECT_YAW = 180           # degrees about Z; turns the front of the object towards the camera (azimuth 0)
+OBJECT_HEIGHT = 1.0
+OBJECT_YAW = 180
 
-ENGINE = "CYCLES"          # "CYCLES" (accurate light and shadow) or "EEVEE" (fast)
+ENGINE = "CYCLES"
 SAMPLES = 128
 RESOLUTION = (1280, 1280)
-USE_GPU = True             # falls back to the CPU when no GPU is found
-VIEW_TRANSFORM = "Standard"  # "Standard" keeps the object's colours; "AgX" / "Filmic" roll off highlights
+USE_GPU = True
+VIEW_TRANSFORM = "Standard"
 EXPOSURE = 0.0
 
-BACKGROUND = (0.28, 0.28, 0.30)   # backdrop colour; it is also the ambient light the object receives
-WORLD_STRENGTH = 0.7       # ambient strength; raise for flatter, softer light
-TRANSPARENT = False        # True writes RGBA PNGs with an empty background
-FLOOR = True               # an invisible floor under the object that only shows the key light's shadow
+BACKGROUND = (0.28, 0.28, 0.30)
+WORLD_STRENGTH = 0.7
+TRANSPARENT = False
+FLOOR = True
 
-MATERIAL_ROUGHNESS = 0.55  # lower = shinier, with sharper highlights
+MATERIAL_ROUGHNESS = 0.55
 MATERIAL_SPECULAR = 0.5
-POINT_RADIUS = 0.008       # sphere size for point clouds (files with no faces), as a fraction of the object height
+POINT_RADIUS = 0.008
 
 # Smooths scan noise and the voxel ripples of the surface; the file itself is not modified.
 # More iterations = smoother, but thin parts (the stems) slowly shrink: 30 is a good balance.
@@ -66,22 +66,22 @@ SMOOTH_POINT_ITERATIONS = 30
 # A points file is rendered from the mesh it came from instead: the mesh is hole-filled and smoothed as above,
 # then as many points as the file has are sampled from its surface, so the points have no gaps or pits.
 POINTS_FROM_MESH = True
-POINTS_DENSITY = 3.0       # times the file's point count; the spheres shrink to match, so detail gets finer and smoother
-POINTS_MESH_PATH = ""      # empty = the points file's name with "points" / "point" changed to "mesh"
+POINTS_DENSITY = 3.0
+POINTS_MESH_PATH = ""
 LENS_MM = 50
-CAMERA_ELEVATION = 15      # degrees above the horizon
-HERO_AZIMUTH = 35          # camera azimuth for the lighting images; 0 = front (-Y), positive turns towards +X
+CAMERA_ELEVATION = 15
+HERO_AZIMUTH = 35
 
 RENDER_TURNTABLE = True
 TURNTABLE_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315]
-TURNTABLE_LIGHTS = "soft_key"  # a key from LIGHT_PRESETS below
+TURNTABLE_LIGHTS = "soft_key"
 RENDER_LIGHT_PRESETS = True
 RENDER_LIGHT_SWEEP = True
 SWEEP_STEPS = 8
 
-LIGHT_GAIN = 0.18          # multiplies every light's power; raise it for a brighter image
-LIGHT_DISTANCE = 4.5       # in object radii; farther lights fall off more evenly
-FRAME_MARGIN = 1.05        # camera distance relative to the tightest fit of the bounding sphere
+LIGHT_GAIN = 0.18
+LIGHT_DISTANCE = 4.5
+FRAME_MARGIN = 1.05
 
 # Light azimuth is relative to the camera (0 = from the camera, 180 = from behind the object).
 # "power" is in watts for a light 3 m away; it is scaled with distance so exposure stays constant.
@@ -93,9 +93,9 @@ LIGHT_PRESETS = {
         {"azimuth": -35, "elevation": 45, "power": 450, "size": 3.0},
     ],
     "three_point": [
-        {"azimuth": -40, "elevation": 35, "power": 500, "size": 2.5},                     # key
-        {"azimuth": 55, "elevation": 10, "power": 150, "size": 3.5},                      # fill
-        {"azimuth": 160, "elevation": 30, "power": 300, "size": 2.0},                     # rim
+        {"azimuth": -40, "elevation": 35, "power": 500, "size": 2.5},
+        {"azimuth": 55, "elevation": 10, "power": 150, "size": 3.5},
+        {"azimuth": 160, "elevation": 30, "power": 300, "size": 2.0},
     ],
     "side_light": [
         {"azimuth": -90, "elevation": 20, "power": 700, "size": 3.0},

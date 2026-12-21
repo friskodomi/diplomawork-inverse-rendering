@@ -25,32 +25,32 @@ from mathutils import Matrix, Vector
 # --------------------------------------------------------------------------------------
 # One path or a list. An entry can also be a dict with per-object overrides:
 #   {"path": "C:/models/chair.glb", "yaw": 90}
-OBJECTS = []  # Pass model paths after -- or populate this list.
-OUTPUT_DIR = os.path.join("..", ".data", "local", "_INPUT_RENDERS")  # relative to this script
+OBJECTS = []
+OUTPUT_DIR = os.path.join("..", ".data", "local", "_INPUT_RENDERS")
 
-OBJECT_YAW = 0             # degrees about Z, applied after import; turns the object's front
+OBJECT_YAW = 0
 
 # Downloads come in arbitrary units, so every object is scaled to this size in Blender units.
 OBJECT_SIZE = 1.0
-SIZE_REFERENCE = "largest"  # "largest" bounding-box side, or "height" (Z extent after import)
-FORCE_SMOOTH = False       # True smooths every face; leave off to keep the file's own normals
+SIZE_REFERENCE = "largest"
+FORCE_SMOOTH = False
 
-MATERIAL_ROUGHNESS = None  # None keeps each material's value; a number overrides it (unless a texture drives it)
-MATERIAL_METALLIC = 0.0    # inverse rendering assumes mostly diffuse surfaces; None keeps the file's value
-REMOVE_SPECULAR = True     # zeroes specular, coat and sheen so there are no highlights (purely diffuse look)
-FALLBACK_COLOR = (0.7, 0.7, 0.7)  # used when the model has no material at all
+MATERIAL_ROUGHNESS = None
+MATERIAL_METALLIC = 0.0
+REMOVE_SPECULAR = True
+FALLBACK_COLOR = (0.7, 0.7, 0.7)
 
-ENGINE = "CYCLES"          # "CYCLES" (accurate light and shadow) or "EEVEE" (fast)
+ENGINE = "CYCLES"
 SAMPLES = 128
 RESOLUTION = (1024, 1024)
-USE_GPU = True             # falls back to the CPU when no GPU is found
-VIEW_TRANSFORM = "Standard"  # "Standard" keeps colours and shading linear in appearance; "AgX" / "Filmic" roll off highlights
+USE_GPU = True
+VIEW_TRANSFORM = "Standard"
 EXPOSURE = 0.0
 
 # Ambient light: a uniform world. Its colour times strength is also the backdrop brightness.
 AMBIENT_COLOR = (0.9, 0.9, 0.9)
-AMBIENT_STRENGTH = 1.0     # lower ambient = darker shadows (more contrast with the spotlight)
-FLOOR = False              # True adds a matte floor with a shadow, but then no view can come from below (negative elevation)
+AMBIENT_STRENGTH = 1.0
+FLOOR = False
 FLOOR_COLOR = (0.6, 0.6, 0.6)
 
 # Spotlights, fixed in the world while the camera moves around the object (like a real room).
@@ -60,18 +60,18 @@ FLOOR_COLOR = (0.6, 0.6, 0.6)
 # (larger = softer shadow). "cover" is how many object radii around the object the light cone lights up.
 # Add a second dict for a weak fill light, e.g. {"azimuth": 60, "elevation": 30, "strength": 0.2, "size": 1.0}.
 SPOTLIGHTS = [
-    {"azimuth": -40, "elevation": 50, "strength": 0.6, "size": 0.02, "cover": 1.5, "blend": 0.4},  # small size = hard shadow edge
+    {"azimuth": -40, "elevation": 50, "strength": 0.6, "size": 0.02, "cover": 1.5, "blend": 0.4},
 ]
-LIGHT_DISTANCE = 4.5       # in object radii
-LIGHT_FOLLOWS_CAMERA = False  # True makes each light's azimuth relative to the camera, like a flash
+LIGHT_DISTANCE = 4.5
+LIGHT_FOLLOWS_CAMERA = False
 
 # Camera positions: (elevation in degrees above the horizon, number of views). Several rings can be listed;
 # every second ring is shifted by half a step so the views interleave. Many VGGT views need overlap, so keep
 # neighbouring views at most about 45 degrees apart.
 LENS_MM = 50
 VIEW_RINGS = [(15, 8), (-20, 6), (55, 4), (-60, 4)]
-AZIMUTH_START = 0          # azimuth of the first view; 0 = front (-Y)
-FRAME_FILL = 0.8           # the object fills at most this fraction of the frame along its tightest axis
+AZIMUTH_START = 0
+FRAME_FILL = 0.8
 
 if os.environ.get("CAPTURE_SETTINGS"):
     with open(os.environ["CAPTURE_SETTINGS"], encoding="utf-8") as _file:
@@ -99,7 +99,7 @@ def import_model(path):
     if os.path.splitext(path)[1].lower() not in (".glb", ".gltf"):
         raise ValueError(f"Only .glb and .gltf files are supported: {path}")
     before = set(bpy.data.objects)
-    bpy.ops.import_scene.gltf(filepath=path)  # glTF is Y-up; the importer converts it to Blender's Z-up
+    bpy.ops.import_scene.gltf(filepath=path)
     return [o for o in bpy.data.objects if o not in before]
 
 
@@ -249,7 +249,7 @@ def add_floor(scene, radius):
     mesh = bpy.data.meshes.new("Floor")
     mesh.from_pydata([(-half, -half, 0), (half, -half, 0), (half, half, 0), (-half, half, 0)], [], [(0, 1, 2, 3)])
     floor = bpy.data.objects.new("Floor", mesh)
-    floor.location = (0.0, 0.0, -0.0005 * OBJECT_SIZE)  # just below the object so the contact is not z-fighting
+    floor.location = (0.0, 0.0, -0.0005 * OBJECT_SIZE)
     scene.collection.objects.link(floor)
     mat = bpy.data.materials.new("Floor")
     mat.use_nodes = True
@@ -373,7 +373,7 @@ def main():
     if not OBJECTS:
         raise ValueError("Pass one or more model paths after --, or set OBJECTS.")
     here = os.path.dirname(os.path.abspath(globals().get("__file__", "") or "."))
-    output_root = os.path.join(here, OUTPUT_DIR or "synthetic_photos")  # relative paths are taken from the script folder
+    output_root = os.path.join(here, OUTPUT_DIR or "synthetic_photos")
     folders = [photograph(entry, output_root) for entry in OBJECTS]
     print("\nPhotographs written to:")
     for folder in folders:
