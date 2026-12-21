@@ -1,0 +1,22 @@
+# Local archive, runtime environments, credentials, and caches
+/.local_archive/
+actions-runner/
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+*.log
+*.err
+
+# Model weights, source assets, and generated runs are managed separately.
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npz
+/data/local/
+/experiments/integrated_pipeline/local_results/
+/experiments/integrated_pipeline/local_evidence/
