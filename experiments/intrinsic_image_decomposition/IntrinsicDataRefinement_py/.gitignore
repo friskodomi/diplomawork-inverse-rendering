@@ -1,0 +1,5 @@
+# Local MATLAB-derived Python port; redistribute only once rights are cleared.
+/01_refine_step1.py
+/02_make_shading_grayscale.py
+/03_check_reconstruction.py
+/lle_smoothing.py
