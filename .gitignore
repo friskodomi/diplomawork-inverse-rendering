@@ -19,5 +19,9 @@ __pycache__/
 *.safetensors
 *.npz
 /.data/
+/final_pipeline/results/*
+!/final_pipeline/results/notebooks/
+/final_pipeline/results/notebooks/*
+!/final_pipeline/results/notebooks/*.ipynb
 /experiments/integrated_pipeline/local_results/
 /experiments/integrated_pipeline/local_evidence/
